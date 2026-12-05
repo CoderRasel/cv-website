@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD RASEL RANA - Curriculum Vitae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --name-color: #111827;
+            --heading-color: #1e3a8a;
+            --text-color: #2b2d42;
+            --bullet-color: #000000;
+            --bg-page: #f3f4f6;
+            --bg-sheet: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-color);
+            font-size: 14px;
+            line-height: 21px;
+            padding: 24px 16px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Floating Action Toolbar (Hidden in Print/PDF) */
+        .toolbar {
+            max-width: 794px;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .toolbar a.back-link {
+            color: var(--heading-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .toolbar a.back-link:hover {
+            text-decoration: underline;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--heading-color);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--name-color);
+            border-color: #d1d5db;
+        }
+
+        /* Exact A4 Sheet Container (794px x 1123px at 96 DPI) */
+        .cv-sheet {
+            width: 100%;
+            max-width: 794px;
+            margin: 0 auto;
+            background: var(--bg-sheet);
+            padding: 96px 96px 88px 96px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header Block */
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h1 {
+            font-size: 29.33px;
+            font-weight: 700;
+            color: var(--name-color);
+            line-height: 36px;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+
+        .header-info .subtitle {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 21px;
+        }
+
+        .header-info .contact-line {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-color);
+            line-height: 21px;
+        }
+
+        .header-info .contact-line a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .photo-box {
+            width: 108px;
+            height: 120px;
+            flex-shrink: 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        /* Sections */
+        .cv-section {
+            margin-bottom: 22px;
+        }
+
+        .cv-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 17.33px;
+            font-weight: 700;
+            color: var(--heading-color);
+            line-height: 24px;
+            margin-bottom: 10px;
+        }
+
+        .summary-text {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-color);
+            line-height: 21px;
+            text-align: left;
+        }
+
+        .role-header {
+            font-size: 14px;
+            line-height: 21px;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .role-header strong {
+            font-weight: 700;
+        }
+
+        /* Bullet Lists matching exact 24px symbol + 24px text indentation */
+        ul.cv-list {
+            list-style: none;
+            padding-left: 24px;
+        }
+
+        ul.cv-list li {
+            position: relative;
+            padding-left: 24px;
+            font-size: 14px;
+            line-height: 21px;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        ul.cv-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul.cv-list li::before {
+            content: "•";
+            font-family: Arial, sans-serif;
+            font-size: 14.66px;
+            color: var(--bullet-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        ul.cv-list li strong {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 680px) {
+            .cv-sheet {
+                padding: 32px 24px;
+            }
+
+            .cv-header {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+            }
+
+            ul.cv-list {
+                padding-left: 8px;
+            }
+
+            ul.cv-list li {
+                padding-left: 18px;
+            }
+        }
+
+        /* Exact A4 Print / Save-as-PDF Matching */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 25mm 25mm 23mm 25mm;
+            }
+
+            html,
+            body {
+                background: #ffffff;
+                padding: 0;
+                margin: 0;
+            }
+
+            .toolbar {
+                display: none !important;
+            }
+
+            .cv-sheet {
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            .section-title,
+            .role-header {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            ul.cv-list li,
+            .cv-header {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toolbar">
+        <a href="https://raseldev.tech" class="back-link">&larr; raseldev.tech</a>
+        <div class="toolbar-actions">
+            <a href="./Rasel_Rana_CV.pdf" download class="btn btn-primary">Download PDF</a>
+            <button onclick="window.print()" class="btn btn-outline">Print / Save PDF</button>
+        </div>
+    </div>
+
+    <article class="cv-sheet">
+        <!-- Header -->
+        <header class="cv-header">
+            <div class="header-info">
+                <h1>MD RASEL RANA</h1>
+                <div class="subtitle">Operations &amp; IT Support Specialist</div>
+                <div class="contact-line">
+                    Dhaka, Bangladesh | <a href="tel:+8801902130451">+880 1902130451</a> | <a
+                        href="mailto:hello@raseldev.tech">hello@raseldev.tech</a>
+                </div>
+            </div>
+            <div class="photo-box">
+                <img src="assets/rasel-profile.jpg" alt="MD RASEL RANA" />
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="cv-section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                Adaptable and detail-oriented professional with a strong foundation in problem-solving, project
+                management, and customer-focused solutions. Experienced in managing independent projects, optimizing
+                workflows, and delivering high-quality results. Seeking to leverage analytical, technical, and
+                operational skills in a dynamic environment, whether in IT, management, retail, or customer service
+                operations.
+            </p>
+        </section>
+
+        <!-- Core Skills -->
+        <section class="cv-section">
+            <h2 class="section-title">Core Skills</h2>
+            <ul class="cv-list">
+                <li><strong>Operational &amp; Soft Skills:</strong> Project Management, Client Communication,
+                    Problem-Solving, Adaptability, Process Automation, Time Management.</li>
+                <li><strong>Technical Skills:</strong> Web Development (React, Next.js, Tailwind CSS), Backend &amp;
+                    Automation (Python, Node.js, Rust), Software Quality Assurance (SQA) fundamentals.</li>
+            </ul>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="cv-section">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="role-header">
+                <strong>Freelance Full-Stack Web Developer &amp; Automation Programmer</strong> | Khulna, Bangladesh |
+                2025 - Present
+            </div>
+            <ul class="cv-list">
+                <li>Managed end-to-end project lifecycles from initial client consultation to deployment, ensuring high
+                    satisfaction and timely delivery.</li>
+                <li>Developed custom web applications, REST APIs, and automated tools to streamline operations and
+                    improve workflow efficiency.</li>
+                <li>Created dynamic workflow automations using Google Apps Script to automate calculations and
+                    notifications, reducing manual administrative tasks.</li>
+                <li>Built and maintained scalable applications, demonstrating strong self-management, analytical skills,
+                    and the ability to learn quickly.</li>
+            </ul>
+        </section>
+
+        <!-- Education & Training -->
+        <section class="cv-section">
+            <h2 class="section-title">Education &amp; Training</h2>
+            <ul class="cv-list">
+                <li><strong>Industrial Attachment in Web Development</strong> &ndash; Creative IT Institute, Dhaka |
+                    Enrolled Oct 2026</li>
+                <li><strong>Diploma in Computer Science and Technology</strong> &ndash; Mangrove Institute of Science
+                    and Technology, Khulna, Bangladesh</li>
+                <li><strong>Secondary School Certificate (SSC)</strong> | Idrakpur National Ideal School, Maheshpur,
+                    Jhenaidah, Khulna</li>
+            </ul>
+        </section>
+
+        <!-- Key Projects -->
+        <section class="cv-section">
+            <h2 class="section-title">Key Projects</h2>
+            <ul class="cv-list">
+                <li><strong>PointFlex:</strong> Developed a user management system featuring role-based access control
+                    and dynamic dashboard logging, improving organizational oversight.</li>
+                <li><strong>TeleDrive:</strong> Built a cross-platform desktop cloud storage application focusing on
+                    secure file handling and reliable data retrieval.</li>
+                <li><strong>Multi-Provider AI Gateway:</strong> Developing a centralized API management platform
+                    unifying multiple AI service providers into a single interface. Implemented dynamic model selection,
+                    dynamic provider switching, centralized key management, and real-time dashboard analytics for
+                    monitoring token consumption, account balances, and system quotas.</li>
+                <li><strong>Email Splitter Pro (v1.1.10):</strong> Developed a high-performance desktop data-processing
+                    application for batch splitting, parsing, and validating large email datasets. Integrated real-time
+                    performance metrics, automated data cleaning rules, custom batch injection, and domain analytics
+                    tracking.</li>
+            </ul>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="cv-section">
+            <h2 class="section-title">Personal Information</h2>
+            <ul class="cv-list">
+                <li><strong>Father's Name:</strong> Akter Hossen</li>
+                <li><strong>Mother's Name:</strong> Mst. Kulchum Khatun</li>
+                <li><strong>Date of Birth:</strong> 16/08/2005</li>
+                <li><strong>Gender:</strong> Male</li>
+                <li><strong>Blood Group:</strong> B+</li>
+                <li><strong>Marital Status:</strong> Single</li>
+                <li><strong>Nationality:</strong> Bangladeshi</li>
+                <li><strong>Languages:</strong> Bengali (Native), English (Fluent)</li>
+                <li><strong>Permanent Address:</strong> Habashpur, Maheshpur, Jhenaidah, Khulna, Bangladesh</li>
+            </ul>
+        </section>
+    </article>
+
+</body>
+
+</html>
