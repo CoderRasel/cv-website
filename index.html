@@ -33,7 +33,6 @@
             --heading-color: #1e3a8a;
             --text-color: #2b2d42;
             --bullet-color: #000000;
-
             --bg-page: #000000;
             --bg-sheet: #ffffff;
         }
@@ -418,7 +417,7 @@
                 Download PDF
             </a>
 
-            <button onclick="window.print()" class="btn btn-outline">
+            <button id="printButton" class="btn btn-outline">
                 Print / Save PDF
             </button>
         </div>
@@ -515,6 +514,11 @@
         const cvSheet = document.getElementById("cvSheet");
         const cvMessage = document.getElementById("cvMessage");
         const toolbar = document.getElementById("toolbar");
+
+        // Print button: no inline JavaScript handler.
+        document.getElementById("printButton")?.addEventListener("click", () => {
+            window.print();
+        });
 
         let cvAnimationContext = null;
         let photoHoverCleanup = null;
