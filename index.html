@@ -1,20 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f6">
+    <meta name="description" content="Professional CV of MD Rasel Rana, Operations & IT Support Specialist.">
+
     <title>MD RASEL RANA - Curriculum Vitae</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP with Subresource Integrity -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"
+        integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2"
+        crossorigin="anonymous"
+    ></script>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"
+        integrity="sha384-xNHNOfrykny9oFwnmpfNbkSc6isny38d1GZvTRVuFV0l9fTMIZKhULvomyQJSMRl"
+        crossorigin="anonymous"
+    ></script>
+
     <style>
         :root {
             --name-color: #111827;
             --heading-color: #1e3a8a;
             --text-color: #2b2d42;
             --bullet-color: #000000;
-            --bg-page: #f3f4f6;
+
+            --bg-page: #000000;
             --bg-sheet: #ffffff;
         }
 
@@ -24,9 +44,13 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-page);
+            font-family: "Inter", sans-serif;
+            background: var(--bg-page);
             color: var(--text-color);
             font-size: 14px;
             line-height: 21px;
@@ -34,28 +58,31 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Floating Action Toolbar (Hidden in Print/PDF) */
+        /* Toolbar */
         .toolbar {
             max-width: 794px;
             margin: 0 auto 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #ffffff;
+            gap: 16px;
+            background: #fff;
             padding: 10px 18px;
             border-radius: 6px;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
             border: 1px solid #e5e7eb;
         }
 
-        .toolbar a.back-link {
+        .back-link {
             color: var(--heading-color);
             text-decoration: none;
             font-weight: 700;
             font-size: 13px;
+            transition: opacity .25s ease;
         }
 
-        .toolbar a.back-link:hover {
+        .back-link:hover {
+            opacity: .7;
             text-decoration: underline;
         }
 
@@ -73,36 +100,52 @@
             text-decoration: none;
             border: 1px solid transparent;
             font-family: inherit;
+            transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, .12);
         }
 
         .btn-primary {
-            background-color: var(--heading-color);
-            color: #ffffff;
+            background: var(--heading-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #172f70;
         }
 
         .btn-outline {
-            background-color: #ffffff;
+            background: #fff;
             color: var(--name-color);
             border-color: #d1d5db;
         }
 
-        /* Exact A4 Sheet Container (794px x 1123px at 96 DPI) */
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+
+        /* CV Sheet */
         .cv-sheet {
             width: 100%;
             max-width: 794px;
             margin: 0 auto;
             background: var(--bg-sheet);
-            padding: 96px 96px 88px 96px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 96px 96px 88px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+            overflow: hidden;
         }
 
-        /* Header Block */
+        /* CV Header */
         .cv-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 24px;
             margin-bottom: 28px;
+            will-change: transform, opacity;
         }
 
         .header-info {
@@ -115,7 +158,7 @@
             color: var(--name-color);
             line-height: 36px;
             margin-bottom: 6px;
-            letter-spacing: -0.2px;
+            letter-spacing: -.2px;
         }
 
         .header-info .subtitle {
@@ -141,8 +184,10 @@
             width: 108px;
             height: 120px;
             flex-shrink: 0;
-            background: #ffffff;
+            background: #fff;
             overflow: hidden;
+            border-radius: 2px;
+            will-change: transform, opacity;
         }
 
         .photo-box img {
@@ -151,9 +196,15 @@
             object-fit: cover;
             object-position: top center;
             display: block;
+            transition: transform .5s ease;
+            will-change: transform;
         }
 
-        /* Sections */
+        .photo-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* CV Sections */
         .cv-section {
             margin-bottom: 22px;
         }
@@ -168,6 +219,7 @@
             color: var(--heading-color);
             line-height: 24px;
             margin-bottom: 10px;
+            transform-origin: left center;
         }
 
         .summary-text {
@@ -189,7 +241,7 @@
             font-weight: 700;
         }
 
-        /* Bullet Lists matching exact 24px symbol + 24px text indentation */
+        /* Bullet Lists */
         ul.cv-list {
             list-style: none;
             padding-left: 24px;
@@ -223,7 +275,16 @@
             color: var(--text-color);
         }
 
-        /* Mobile Responsiveness */
+        .entry-description {
+            white-space: pre-line;
+        }
+
+        .entry-link {
+            color: inherit;
+            overflow-wrap: anywhere;
+        }
+
+        /* Responsive */
         @media (max-width: 680px) {
             .cv-sheet {
                 padding: 32px 24px;
@@ -244,7 +305,54 @@
             }
         }
 
-        /* Exact A4 Print / Save-as-PDF Matching */
+        @media (max-width: 480px) {
+            .toolbar {
+                gap: 8px;
+                padding: 10px;
+            }
+
+            .toolbar-actions {
+                gap: 6px;
+            }
+
+            .btn {
+                padding: 7px 9px;
+                font-size: 10px;
+            }
+
+            .back-link {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar-actions {
+                width: 100%;
+            }
+
+            .toolbar-actions .btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+        /* Print / PDF */
         @media print {
             @page {
                 size: A4 portrait;
@@ -253,12 +361,13 @@
 
             html,
             body {
-                background: #ffffff;
+                background: #fff;
                 padding: 0;
                 margin: 0;
             }
 
-            .toolbar {
+            .toolbar,
+            #cvMessage {
                 display: none !important;
             }
 
@@ -268,6 +377,7 @@
                 width: 100%;
                 padding: 0;
                 margin: 0;
+                overflow: visible;
             }
 
             .section-title,
@@ -281,126 +391,698 @@
                 break-inside: avoid;
                 page-break-inside: avoid;
             }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="toolbar">
-        <a href="https://raseldev.tech" class="back-link">&larr; raseldev.tech</a>
+    <!-- Toolbar -->
+    <div class="toolbar" id="toolbar">
+        <a href="https://raseldev.tech" class="back-link">
+            &larr; raseldev.tech
+        </a>
+
         <div class="toolbar-actions">
-            <a href="./Rasel_Rana_CV.pdf" download class="btn btn-primary">Download PDF</a>
-            <button onclick="window.print()" class="btn btn-outline">Print / Save PDF</button>
+            <a href="./Rasel_Rana_CV.pdf" download class="btn btn-primary">
+                Download PDF
+            </a>
+
+            <button onclick="window.print()" class="btn btn-outline">
+                Print / Save PDF
+            </button>
         </div>
     </div>
 
-    <article class="cv-sheet">
+    <p id="cvMessage" style="display:none; text-align:center; margin:20px auto;">
+        Loading CV...
+    </p>
+
+    <article class="cv-sheet" id="cvSheet" style="display:none;">
+
         <!-- Header -->
         <header class="cv-header">
             <div class="header-info">
-                <h1>MD RASEL RANA</h1>
-                <div class="subtitle">Operations &amp; IT Support Specialist</div>
+                <h1 id="cvName"></h1>
+                <div class="subtitle" id="cvTitle"></div>
+
                 <div class="contact-line">
-                    Dhaka, Bangladesh | <a href="tel:+8801902130451">+880 1902130451</a> | <a
-                        href="mailto:hello@raseldev.tech">hello@raseldev.tech</a>
+                    <span id="cvLocation"></span>
+                    <span id="contactSeparator1"> | </span>
+                    <a id="cvPhone"></a>
+                    <span id="contactSeparator2"> | </span>
+                    <a id="cvEmail"></a>
                 </div>
             </div>
+
             <div class="photo-box">
-                <img src="assets/rasel-profile.jpg" alt="MD RASEL RANA" />
+                <img src="assets/rasel-profile.jpg" alt="MD RASEL RANA">
             </div>
         </header>
 
         <!-- Professional Summary -->
-        <section class="cv-section">
+        <section class="cv-section" id="summarySection">
             <h2 class="section-title">Professional Summary</h2>
-            <p class="summary-text">
-                Adaptable and detail-oriented professional with a strong foundation in problem-solving, project
-                management, and customer-focused solutions. Experienced in managing independent projects, optimizing
-                workflows, and delivering high-quality results. Seeking to leverage analytical, technical, and
-                operational skills in a dynamic environment, whether in IT, management, retail, or customer service
-                operations.
-            </p>
+            <p class="summary-text" id="cvSummary"></p>
         </section>
 
         <!-- Core Skills -->
-        <section class="cv-section">
+        <section class="cv-section" id="skillsSection">
             <h2 class="section-title">Core Skills</h2>
-            <ul class="cv-list">
-                <li><strong>Operational &amp; Soft Skills:</strong> Project Management, Client Communication,
-                    Problem-Solving, Adaptability, Process Automation, Time Management.</li>
-                <li><strong>Technical Skills:</strong> Web Development (React, Next.js, Tailwind CSS), Backend &amp;
-                    Automation (Python, Node.js, Rust), Software Quality Assurance (SQA) fundamentals.</li>
-            </ul>
+            <ul class="cv-list" id="skillsList"></ul>
         </section>
 
         <!-- Professional Experience -->
-        <section class="cv-section">
+        <section class="cv-section" id="experienceSection">
             <h2 class="section-title">Professional Experience</h2>
-            <div class="role-header">
-                <strong>Freelance Full-Stack Web Developer &amp; Automation Programmer</strong> | Khulna, Bangladesh |
-                2025 - Present
-            </div>
-            <ul class="cv-list">
-                <li>Managed end-to-end project lifecycles from initial client consultation to deployment, ensuring high
-                    satisfaction and timely delivery.</li>
-                <li>Developed custom web applications, REST APIs, and automated tools to streamline operations and
-                    improve workflow efficiency.</li>
-                <li>Created dynamic workflow automations using Google Apps Script to automate calculations and
-                    notifications, reducing manual administrative tasks.</li>
-                <li>Built and maintained scalable applications, demonstrating strong self-management, analytical skills,
-                    and the ability to learn quickly.</li>
-            </ul>
+            <div id="experienceList"></div>
         </section>
 
-        <!-- Education & Training -->
-        <section class="cv-section">
+        <!-- Education -->
+        <section class="cv-section" id="educationSection">
             <h2 class="section-title">Education &amp; Training</h2>
-            <ul class="cv-list">
-                <li><strong>Industrial Attachment in Web Development</strong> &ndash; Creative IT Institute, Dhaka |
-                    Enrolled Oct 2026</li>
-                <li><strong>Diploma in Computer Science and Technology</strong> &ndash; Mangrove Institute of Science
-                    and Technology, Khulna, Bangladesh</li>
-                <li><strong>Secondary School Certificate (SSC)</strong> | Idrakpur National Ideal School, Maheshpur,
-                    Jhenaidah, Khulna</li>
-            </ul>
+            <ul class="cv-list" id="educationList"></ul>
         </section>
 
-        <!-- Key Projects -->
-        <section class="cv-section">
+        <!-- Projects -->
+        <section class="cv-section" id="projectsSection">
             <h2 class="section-title">Key Projects</h2>
-            <ul class="cv-list">
-                <li><strong>PointFlex:</strong> Developed a user management system featuring role-based access control
-                    and dynamic dashboard logging, improving organizational oversight.</li>
-                <li><strong>TeleDrive:</strong> Built a cross-platform desktop cloud storage application focusing on
-                    secure file handling and reliable data retrieval.</li>
-                <li><strong>Multi-Provider AI Gateway:</strong> Developing a centralized API management platform
-                    unifying multiple AI service providers into a single interface. Implemented dynamic model selection,
-                    dynamic provider switching, centralized key management, and real-time dashboard analytics for
-                    monitoring token consumption, account balances, and system quotas.</li>
-                <li><strong>Email Splitter Pro (v1.1.10):</strong> Developed a high-performance desktop data-processing
-                    application for batch splitting, parsing, and validating large email datasets. Integrated real-time
-                    performance metrics, automated data cleaning rules, custom batch injection, and domain analytics
-                    tracking.</li>
-            </ul>
+            <ul class="cv-list" id="projectsList"></ul>
         </section>
 
         <!-- Personal Information -->
-        <section class="cv-section">
+        <section class="cv-section" id="personalInfoSection">
             <h2 class="section-title">Personal Information</h2>
-            <ul class="cv-list">
-                <li><strong>Father's Name:</strong> Akter Hossen</li>
-                <li><strong>Mother's Name:</strong> Mst. Kulchum Khatun</li>
-                <li><strong>Date of Birth:</strong> 16/08/2005</li>
-                <li><strong>Gender:</strong> Male</li>
-                <li><strong>Blood Group:</strong> B+</li>
-                <li><strong>Marital Status:</strong> Single</li>
-                <li><strong>Nationality:</strong> Bangladeshi</li>
-                <li><strong>Languages:</strong> Bengali (Native), English (Fluent)</li>
-                <li><strong>Permanent Address:</strong> Habashpur, Maheshpur, Jhenaidah, Khulna, Bangladesh</li>
-            </ul>
+            <ul class="cv-list" id="personalInfoList"></ul>
         </section>
+
     </article>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+        import {
+            getFirestore,
+            doc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBEAKjclC2Wp83EAHxIeVIYi-LSeueVQtk",
+            authDomain: "rasel-cv-manager.firebaseapp.com",
+            projectId: "rasel-cv-manager",
+            storageBucket: "rasel-cv-manager.firebasestorage.app",
+            messagingSenderId: "340110947431",
+            appId: "1:340110947431:web:dbc872a3b7c738b80710c2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // PUBLIC CV DOCUMENT ONLY
+        const profileRef = doc(db, "cv", "public");
+
+        const cvSheet = document.getElementById("cvSheet");
+        const cvMessage = document.getElementById("cvMessage");
+        const toolbar = document.getElementById("toolbar");
+
+        let cvAnimationContext = null;
+        let photoHoverCleanup = null;
+
+        function setText(id, value) {
+            document.getElementById(id).textContent = value || "";
+        }
+
+        function createListItem(label, value) {
+            const li = document.createElement("li");
+
+            if (label) {
+                const strong = document.createElement("strong");
+                strong.textContent = label + ": ";
+                li.appendChild(strong);
+            }
+
+            const span = document.createElement("span");
+            span.textContent = value || "";
+            li.appendChild(span);
+
+            return li;
+        }
+
+        function addDescriptionItems(container, description) {
+            if (!description) return;
+
+            description
+                .split(/\r?\n/)
+                .map(item => item.trim())
+                .filter(Boolean)
+                .forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    container.appendChild(li);
+                });
+        }
+
+        function setContactLinks(data) {
+            const phone = document.getElementById("cvPhone");
+            const email = document.getElementById("cvEmail");
+
+            phone.textContent = data.phone || "";
+            phone.href = data.phone
+                ? "tel:" + data.phone.replace(/[^\d+]/g, "")
+                : "";
+
+            email.textContent = data.email || "";
+            email.href = data.email
+                ? "mailto:" + data.email
+                : "";
+
+            document.getElementById("contactSeparator1").style.display =
+                data.location && data.phone ? "inline" : "none";
+
+            document.getElementById("contactSeparator2").style.display =
+                data.phone && data.email ? "inline" : "none";
+        }
+
+        function renderSkills(skills = []) {
+            const container = document.getElementById("skillsList");
+            container.replaceChildren();
+
+            skills.forEach(skill => {
+                const category = skill.category
+                    ? skill.category.charAt(0).toUpperCase() + skill.category.slice(1)
+                    : "Skill";
+
+                container.appendChild(
+                    createListItem(category, skill.name)
+                );
+            });
+
+            document.getElementById("skillsSection").style.display =
+                skills.length ? "" : "none";
+        }
+
+        function renderExperience(experiences = []) {
+            const container = document.getElementById("experienceList");
+            container.replaceChildren();
+
+            experiences.forEach(experience => {
+                const wrapper = document.createElement("div");
+
+                const heading = document.createElement("div");
+                heading.className = "role-header";
+
+                const role = document.createElement("strong");
+                role.textContent = experience.role || "";
+                heading.appendChild(role);
+
+                const details = [
+                    experience.company,
+                    experience.location,
+                    [experience.start, experience.end].filter(Boolean).join(" - ")
+                ].filter(Boolean);
+
+                if (details.length) {
+                    heading.appendChild(
+                        document.createTextNode(" | " + details.join(" | "))
+                    );
+                }
+
+                wrapper.appendChild(heading);
+
+                if (experience.description) {
+                    const list = document.createElement("ul");
+                    list.className = "cv-list";
+
+                    addDescriptionItems(list, experience.description);
+                    wrapper.appendChild(list);
+                }
+
+                container.appendChild(wrapper);
+            });
+
+            document.getElementById("experienceSection").style.display =
+                experiences.length ? "" : "none";
+        }
+
+        function renderEducation(education = []) {
+            const container = document.getElementById("educationList");
+            container.replaceChildren();
+
+            education.forEach(item => {
+                const li = document.createElement("li");
+
+                const strong = document.createElement("strong");
+                strong.textContent = item.degree || "";
+                li.appendChild(strong);
+
+                const details = [
+                    item.institution,
+                    item.location,
+                    item.year,
+                    item.result ? "Result: " + item.result : ""
+                ].filter(Boolean);
+
+                if (details.length) {
+                    li.appendChild(
+                        document.createTextNode(" – " + details.join(" | "))
+                    );
+                }
+
+                if (item.description) {
+                    const description = document.createElement("div");
+                    description.className = "entry-description";
+                    description.textContent = item.description;
+                    li.appendChild(description);
+                }
+
+                container.appendChild(li);
+            });
+
+            document.getElementById("educationSection").style.display =
+                education.length ? "" : "none";
+        }
+
+        function isSafeUrl(value) {
+            if (!value) return false;
+
+            try {
+                const url = new URL(value);
+                return url.protocol === "https:" || url.protocol === "http:";
+            } catch {
+                return false;
+            }
+        }
+
+        function renderProjects(projects = []) {
+            const container = document.getElementById("projectsList");
+            container.replaceChildren();
+
+            projects.forEach(project => {
+                const li = document.createElement("li");
+
+                const strong = document.createElement("strong");
+                strong.textContent = project.name || "";
+                li.appendChild(strong);
+
+                if (project.description) {
+                    li.appendChild(document.createTextNode(": "));
+
+                    const description = document.createElement("span");
+                    description.className = "entry-description";
+                    description.textContent = project.description;
+                    li.appendChild(description);
+                }
+
+                const details = [
+                    project.role,
+                    project.tech
+                ].filter(Boolean);
+
+                if (details.length) {
+                    const detail = document.createElement("div");
+                    detail.className = "entry-description";
+                    detail.textContent = details.join(" | ");
+                    li.appendChild(detail);
+                }
+
+                const links = [];
+
+                if (isSafeUrl(project.url)) {
+                    links.push({
+                        label: "Live Project",
+                        url: project.url
+                    });
+                }
+
+                if (isSafeUrl(project.github)) {
+                    links.push({
+                        label: "GitHub",
+                        url: project.github
+                    });
+                }
+
+                if (links.length) {
+                    const linkContainer = document.createElement("div");
+
+                    links.forEach((link, index) => {
+                        if (index > 0) {
+                            linkContainer.appendChild(
+                                document.createTextNode(" | ")
+                            );
+                        }
+
+                        const anchor = document.createElement("a");
+                        anchor.className = "entry-link";
+                        anchor.href = link.url;
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+                        anchor.textContent = link.label;
+
+                        linkContainer.appendChild(anchor);
+                    });
+
+                    li.appendChild(linkContainer);
+                }
+
+                container.appendChild(li);
+            });
+
+            document.getElementById("projectsSection").style.display =
+                projects.length ? "" : "none";
+        }
+
+        /* =========================================
+           PERSONAL INFORMATION
+
+           The admin panel controls which private
+           fields are copied into cv/public.
+
+           Therefore, display all valid entries
+           received from cv/public.personalInfo.
+
+           Never read cv/private here.
+        ========================================= */
+
+        function renderPersonalInfo(items = []) {
+            const container = document.getElementById("personalInfoList");
+            container.replaceChildren();
+
+            const publicItems = items.filter(item => {
+                return (
+                    item &&
+                    typeof item.label === "string" &&
+                    item.label.trim() &&
+                    item.value !== undefined &&
+                    item.value !== null &&
+                    String(item.value).trim()
+                );
+            });
+
+            publicItems.forEach(item => {
+                const li = createListItem(
+                    item.label.trim(),
+                    String(item.value).trim()
+                );
+
+                if (item.description) {
+                    const description = document.createElement("div");
+                    description.className = "entry-description";
+                    description.textContent = item.description;
+                    li.appendChild(description);
+                }
+
+                container.appendChild(li);
+            });
+
+            document.getElementById("personalInfoSection").style.display =
+                publicItems.length ? "" : "none";
+        }
+
+        /* =========================================
+           ANIMATION CLEANUP
+        ========================================= */
+
+        function cleanupAnimations() {
+            if (photoHoverCleanup) {
+                photoHoverCleanup();
+                photoHoverCleanup = null;
+            }
+
+            if (cvAnimationContext) {
+                cvAnimationContext.revert();
+                cvAnimationContext = null;
+            }
+        }
+
+        /* =========================================
+           GSAP SCROLL REVEAL ANIMATIONS
+        ========================================= */
+
+        function initializeScrollReveal() {
+            cleanupAnimations();
+
+            const gsap = window.gsap;
+            const ScrollTrigger = window.ScrollTrigger;
+
+            if (
+                !gsap ||
+                !ScrollTrigger ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+                return;
+            }
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            cvAnimationContext = gsap.context(() => {
+                const header = document.querySelector(".cv-header");
+                const photo = document.querySelector(".photo-box");
+                const headerInfo = document.querySelector(".header-info");
+
+                if (!header || !photo || !headerInfo) return;
+
+                const name = headerInfo.querySelector("h1");
+                const subtitle = headerInfo.querySelector(".subtitle");
+                const contact = headerInfo.querySelector(".contact-line");
+                const photoImage = photo.querySelector("img");
+
+                // Toolbar animation.
+                gsap.fromTo(toolbar,
+                    {
+                        opacity: 0,
+                        y: -20
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.7,
+                        ease: "power3.out"
+                    }
+                );
+
+                // Photo entrance animation.
+                gsap.fromTo(photo,
+                    {
+                        opacity: 0,
+                        x: -30
+                    },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        duration: 0.7,
+                        ease: "power3.out"
+                    }
+                );
+
+                // Name animation.
+                if (name) {
+                    gsap.fromTo(name,
+                        {
+                            opacity: 0,
+                            y: 30
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.7,
+                            ease: "power3.out"
+                        }
+                    );
+                }
+
+                // Subtitle animation.
+                if (subtitle) {
+                    gsap.fromTo(subtitle,
+                        {
+                            opacity: 0,
+                            y: 15
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.7,
+                            delay: 0.1,
+                            ease: "power3.out"
+                        }
+                    );
+                }
+
+                // Contact information animation.
+                if (contact) {
+                    gsap.fromTo(contact,
+                        {
+                            opacity: 0,
+                            y: 15
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.7,
+                            delay: 0.2,
+                            ease: "power3.out"
+                        }
+                    );
+                }
+
+                // Header scroll effect.
+                gsap.to(header, {
+                    y: 80,
+                    opacity: 0.65,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: header,
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: 1.5
+                    }
+                });
+
+                // Photo hover animation.
+                if (photoImage) {
+                    const hoverIn = () => {
+                        gsap.to(photoImage, {
+                            scale: 1.05,
+                            duration: 0.5,
+                            ease: "power2.out",
+                            overwrite: true
+                        });
+                    };
+
+                    const hoverOut = () => {
+                        gsap.to(photoImage, {
+                            scale: 1,
+                            duration: 0.5,
+                            ease: "power2.out",
+                            overwrite: true
+                        });
+                    };
+
+                    photo.addEventListener("mouseenter", hoverIn);
+                    photo.addEventListener("mouseleave", hoverOut);
+
+                    photoHoverCleanup = () => {
+                        photo.removeEventListener("mouseenter", hoverIn);
+                        photo.removeEventListener("mouseleave", hoverOut);
+                    };
+                }
+
+                // Scroll reveal for CV sections.
+                const sections = gsap.utils.toArray(".cv-section");
+
+                sections.forEach((section, index) => {
+                    if (getComputedStyle(section).display === "none") {
+                        return;
+                    }
+
+                    gsap.fromTo(section,
+                        {
+                            opacity: 0,
+                            x: -50
+                        },
+                        {
+                            opacity: 1,
+                            x: 0,
+                            duration: 0.8,
+                            delay: index * 0.15,
+                            ease: "power2.out",
+                            scrollTrigger: {
+                                trigger: section,
+                                start: "top 85%",
+                                toggleActions: "play none none reverse"
+                            }
+                        }
+                    );
+                });
+
+            }, cvSheet);
+
+            // Wait for layout before refreshing ScrollTrigger.
+            requestAnimationFrame(() => {
+                ScrollTrigger.refresh();
+            });
+        }
+
+        /* =========================================
+           RENDER CV
+        ========================================= */
+
+        function renderCV(data) {
+            setText("cvName", data.name);
+            setText("cvTitle", data.title);
+            setText("cvLocation", data.location);
+            setText("cvSummary", data.summary);
+
+            setContactLinks(data);
+
+            renderSkills(data.skills || []);
+            renderExperience(data.experience || []);
+            renderEducation(data.education || []);
+            renderProjects(data.projects || []);
+            renderPersonalInfo(data.personalInfo || []);
+
+            cvMessage.style.display = "none";
+            cvSheet.style.display = "block";
+            toolbar.style.display = "flex";
+
+            // Initialize animations after the CV has rendered.
+            requestAnimationFrame(() => {
+                initializeScrollReveal();
+            });
+        }
+
+        function showUnavailable(message) {
+            cleanupAnimations();
+
+            cvSheet.style.display = "none";
+            toolbar.style.display = "none";
+
+            cvMessage.textContent = message;
+            cvMessage.style.display = "block";
+        }
+
+        /* =========================================
+           FIREBASE LIVE UPDATES
+        ========================================= */
+
+        onSnapshot(profileRef, (snapshot) => {
+            if (!snapshot.exists()) {
+                showUnavailable("CV information is not available.");
+                return;
+            }
+
+            const data = snapshot.data();
+
+            if (data.published !== true) {
+                showUnavailable("This CV is currently unavailable.");
+                return;
+            }
+
+            renderCV(data);
+
+        }, (error) => {
+            console.error("CV loading error:", error);
+
+            if (error.code === "permission-denied") {
+                showUnavailable("This CV is currently unavailable.");
+                return;
+            }
+
+            showUnavailable(
+                "Unable to load the CV right now. Please try again later."
+            );
+        });
+    </script>
 
 </body>
 
